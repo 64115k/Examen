@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Dialog</class>
+ <widget class="QDialog" name="Dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>703</width>
+    <height>548</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Fondo general de la ventana - pastel muy suave */
+QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #e0eafc, stop:1 #cfdef3);
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+    font-size: 11pt;
+    color: #5d5d8a;  /* Texto en morado grisáceo suave */
+}
+
+/* Barra superior (frame_superior) - morado pastel suave */
+QFrame#frame_superior {
+      /* Lavanda pastel background-color: #b8a9e0;*/
+    border-radius: 12px 12px 0 0;
+    min-height: 50px;
+}
+
+/* Título en la barra superior */
+QLabel {
+    color: #6b6b9e;
+    font-size: 12pt;
+    padding: 8px;
+}
+
+QLabel[objectName=&quot;label_titulo&quot;] {  /* El título principal &quot;Proyecto&quot;, &quot;Responde...&quot;, &quot;Resultados...&quot; */
+    color: white;
+    font-size: 15pt;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+/* Botones principales - azul pastel un poco más fuerte para resaltar acciones */
+QPushButton#boton_cargar,
+QPushButton#boton_preguntas,
+QPushButton#boton_enviar,
+QPushButton#boton_regresar {
+    background-color: #89a7e0;  /* Azul pastel medio */
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 12pt;
+}
+
+QPushButton#boton_cargar:hover,
+QPushButton#boton_preguntas:hover,
+QPushButton#boton_enviar:hover,
+QPushButton#boton_regresar:hover {
+    background-color: #7d99d4;
+}
+
+/* Botón cerrar (X) - rojo suave pastel */
+QPushButton#boton_salir {
+    background-color: #e0a8b8;  /* Rosa-rojo muy suave */
+    color: white;
+    border-radius: 16px;
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    font-size: 16pt;
+    font-weight: bold;
+}
+
+QPushButton#boton_salir:hover {
+    background-color: #d49aad;
+}
+
+/* Label de estado (label_archivo) */
+QLabel#label_archivo {
+    background-color: #f0e8fa;  /* Lavanda muy claro */
+    color: #7d6eb8;
+    padding: 12px;
+    border-radius: 10px;
+    font-style: italic;
+    font-size: 11pt;
+}
+
+/* Campos de respuesta (LineEdit) */
+QLineEdit {
+    background-color: white;
+    border: 2px solid #c7ceea;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 11pt;
+}
+
+QLineEdit:focus {
+    border: 2px solid #89a7e0;  /* Azul pastel al enfocarse */
+}
+
+/* TextEdit de resultados */
+QTextEdit#textEdit_resultados {
+    background-color: white;
+    border: 2px solid #c7ceea;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 12pt;
+    line-height: 1.6;
+}
+
+/* Labels de preguntas */
+QLabel#label_pregunta1,
+QLabel#label_pregunta2,
+QLabel#label_pregunta3,
+QLabel#label_pregunta4,
+QLabel#label_pregunta5 {
+    color: #7d6eb8;
+    font-weight: bold;
+    font-size: 12pt;
+    padding: 8px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QFrame" name="frame_superior">
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>70</height>
+      </size>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>205</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>Resultados de la evaluación</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>204</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="frame_central">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <item>
+       <widget class="QTextEdit" name="textEdit_resultados">
+        <property name="maximumSize">
+         <size>
+          <width>16777182</width>
+          <height>300</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="boton_regresar">
+        <property name="text">
+         <string>Regresar</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
